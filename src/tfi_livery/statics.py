@@ -4,4 +4,5 @@ from pathlib import Path
 
 from starlette.staticfiles import StaticFiles
 
-app = StaticFiles(directory=Path(__file__).parent / "static")
+# follow_symlink so the bazel runfiles tree (symlinks) resolves correctly.
+app = StaticFiles(directory=Path(__file__).parent / "static", follow_symlink=True)
