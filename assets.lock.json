@@ -1,0 +1,60 @@
+{
+  "assets": {
+    "fonts/hanken-grotesk-latin.woff2": {
+      "sha256": "e9201eddf1d41d0b62253295d869ce3cf65768f7102b797f02c7f8c876b4a9d5",
+      "sha3_256": "0122ad12665758e7e802d40ab986fb1cb68b34b8fda918f818e38c26a25c1454",
+      "size": 34704,
+      "url": "https://cairn.tirefireind.us/v1/ns/tfi/fonts/hanken-grotesk-latin.woff2"
+    },
+    "fonts/jetbrains-mono-italic-latin.woff2": {
+      "sha256": "87ddac4a62229787528cf4ac3fa58137b62a9aec364c44fc0f40470bcda9efba",
+      "sha3_256": "ae4cb6982e7de7bff1c477e8c625d3d552be814004e37b174a46f66b1dbfd536",
+      "size": 22228,
+      "url": "https://cairn.tirefireind.us/v1/ns/tfi/fonts/jetbrains-mono-italic-latin.woff2"
+    },
+    "fonts/jetbrains-mono-latin.woff2": {
+      "sha256": "83c005d49d8a6a50474c73a5a36ac0468076e9c4a29da7bdb14995d80560a5be",
+      "sha3_256": "5e851a7940c1ca77be13560f3a582f1e5112408a7b4e02f29804d64fa0a52faa",
+      "size": 31432,
+      "url": "https://cairn.tirefireind.us/v1/ns/tfi/fonts/jetbrains-mono-latin.woff2"
+    },
+    "styles.css": {
+      "sha256": "bd1e20ee5881ad3d75f3654e24720c9e165c392e8eca2d8566ce3eae34db4a40",
+      "sha3_256": "fe485abfc2638a90c0f8a9265a62800b7c0be20539f803e413c7f0c71ac7024c",
+      "size": 976,
+      "url": "https://cairn.tirefireind.us/v1/ns/tfi/styles.css"
+    },
+    "tfi.css": {
+      "sha256": "40de2cbb2186a2e323e78518bc86e67e70c51dabaf89708b975a971bbd1408b3",
+      "sha3_256": "13811f277846e7d9df3bd914992def6b6f26abf6f77916790440d42988bc4253",
+      "size": 5163,
+      "url": "https://cairn.tirefireind.us/v1/ns/tfi/tfi.css"
+    },
+    "tokens/colors.css": {
+      "sha256": "3f7d9e26b2f95965816eb968bc052266bd1c2bb674f16748473f1d04af067560",
+      "sha3_256": "2a1d316bb559c45b8c3e105f4d8b0fb3dad76e45a96fb6f589dfa070fc35db20",
+      "size": 3702,
+      "url": "https://cairn.tirefireind.us/v1/ns/tfi/tokens/colors.css"
+    },
+    "tokens/spacing.css": {
+      "sha256": "10d8b176c3c7e758c80fa931e329ec8d7f0b7a238aa61393fbf31aa944f449f1",
+      "sha3_256": "6d2e4556b89cdc6a29ffd63f2fe7c23c05d16f9a121f0c39b632027ce4867550",
+      "size": 1824,
+      "url": "https://cairn.tirefireind.us/v1/ns/tfi/tokens/spacing.css"
+    },
+    "tokens/theme-dark.css": {
+      "sha256": "bb1d3a351213b9150f0b52691556dc2bdd590da2b31961f5b89130acea18f7f9",
+      "sha3_256": "831f3191a654f640b0bd1cd26d104c799cdf222d7ce0f6cb83f16b6a4818181d",
+      "size": 4037,
+      "url": "https://cairn.tirefireind.us/v1/ns/tfi/tokens/theme-dark.css"
+    },
+    "tokens/typography.css": {
+      "sha256": "cef9d7e372d9b38cf51787ac6005e0e955d915b8b6f2383337919b76a785bdfa",
+      "sha3_256": "9947166f3e08000e97b295b7db2ce838b219eb19ce9cc75db25cf5f7915672cb",
+      "size": 3572,
+      "url": "https://cairn.tirefireind.us/v1/ns/tfi/tokens/typography.css"
+    }
+  },
+  "host": "https://cairn.tirefireind.us",
+  "namespace": "tfi"
+}

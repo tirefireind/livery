@@ -1,0 +1,120 @@
+/* TireFire Industries — dark theme.
+ *
+ * Remaps the semantic aliases (the component-facing interface) onto the
+ * purple-tinted "steel" ladder from the official Forgejo dark theme. Base
+ * palette + steel ladder live in colors.css; this file only overrides the
+ * SEMANTIC layer, so every component themes automatically.
+ *
+ * Activation & cascade:
+ *   1. Default            → light values from colors.css :root.
+ *   2. OS dark, no attr   → the @media block below (plain :root) applies dark.
+ *   3. data-theme="dark"  → :root[data-theme="dark"] (specificity 0,2,0) wins
+ *                           over the @media :root (0,1,0) on any OS.
+ *   4. data-theme="light" → :root[data-theme="light"] re-asserts light, so it
+ *                           can force light even on a dark-OS machine.
+ *
+ * The brand "heat" gesture survives: orange rests as a brightened peach and
+ * DEEPENS toward true brand orange on hover/press.
+ */
+
+/* ── Auto: follow the OS when no explicit data-theme is set ─────────── */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --bg-page:        var(--steel-800);
+    --bg-inset:       var(--steel-750);
+    --bg-zebra:       var(--steel-700);
+    --surface-card:   var(--steel-700);
+    --surface-panel:  var(--steel-900);
+
+    --text-body:      var(--steel-100);
+    --text-muted:     var(--steel-350);
+    --text-inverse:   var(--steel-100);
+    --text-link:      #4ea3d0;
+    --text-link-hover: var(--accent);
+
+    --border-hair:    rgba(244, 248, 238, 0.16);
+    --border-strong:  var(--accent);
+
+    --accent:         #e58863;
+    --accent-hover:   #d96d42;
+    --accent-press:   var(--tfi-orange);
+    --on-accent:      var(--steel-800);
+
+    --status-ok:      #b8d247;
+    --status-warn:    #f2cb55;
+    --status-fail:    #d04546;
+    --status-idle:    var(--steel-350);
+    --status-info:    #4ea3d0;
+
+    --ring:           0 0 0 3px rgba(229, 136, 99, 0.40);
+  }
+}
+
+/* ── Explicit dark (wins over auto + light on any OS) ───────────────── */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-page:        var(--steel-800);
+  --bg-inset:       var(--steel-750);
+  --bg-zebra:       var(--steel-700);
+  --surface-card:   var(--steel-700);
+  --surface-panel:  var(--steel-900);
+
+  --text-body:      var(--steel-100);
+  --text-muted:     var(--steel-350);
+  --text-inverse:   var(--steel-100);
+  --text-link:      #4ea3d0;
+  --text-link-hover: var(--accent);
+
+  --border-hair:    rgba(244, 248, 238, 0.16);
+  --border-strong:  var(--accent);
+
+  --accent:         #e58863;
+  --accent-hover:   #d96d42;
+  --accent-press:   var(--tfi-orange);
+  --on-accent:      var(--steel-800);
+
+  --status-ok:      #b8d247;
+  --status-warn:    #f2cb55;
+  --status-fail:    #d04546;
+  --status-idle:    var(--steel-350);
+  --status-info:    #4ea3d0;
+
+  --ring:           0 0 0 3px rgba(229, 136, 99, 0.40);
+}
+
+/* ── Explicit light (re-asserts colors.css defaults; forces light on a
+      dark-OS machine by out-specificity-ing the @media :root) ──────── */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-page:        var(--tfi-cream);
+  --bg-inset:       var(--tfi-white);
+  --bg-zebra:       var(--tfi-cream-2);
+  --surface-card:   var(--tfi-white);
+  --surface-panel:  var(--tfi-black);
+
+  --text-body:      var(--tfi-black);
+  --text-muted:     var(--tfi-dark-grey);
+  --text-inverse:   var(--tfi-white);
+  --text-link:      var(--tfi-blue);
+  --text-link-hover: var(--tfi-orange);
+
+  --border-hair:    var(--tfi-light-grey);
+  --border-strong:  var(--tfi-orange);
+
+  --accent:         var(--tfi-orange);
+  --accent-hover:   var(--tfi-red);
+  --accent-press:   var(--tfi-orange-dark);
+  --on-accent:      var(--tfi-white);
+
+  --status-ok:      var(--tfi-green);
+  --status-warn:    var(--tfi-yellow);
+  --status-fail:    var(--tfi-red);
+  --status-idle:    var(--tfi-dark-grey);
+  --status-info:    var(--tfi-blue);
+
+  --ring:           0 0 0 3px rgba(202, 79, 31, 0.35);
+}

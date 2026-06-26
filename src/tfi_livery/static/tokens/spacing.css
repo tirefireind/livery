@@ -1,0 +1,37 @@
+/* TireFire Industries — Spacing, radii, borders, shadows
+ * Tight, utilitarian rhythm. Square-ish corners. Hard, not floaty.
+ */
+
+:root {
+  /* ── Spacing scale (rem) ────────────────────────────────────── */
+  --space-0:  0;
+  --space-1:  0.25rem;  /*  4px */
+  --space-2:  0.5rem;   /*  8px */
+  --space-3:  0.75rem;  /* 12px */
+  --space-4:  1rem;     /* 16px */
+  --space-5:  1.5rem;   /* 24px */
+  --space-6:  2rem;     /* 32px */
+  --space-8:  3rem;     /* 48px */
+  --space-10: 4rem;     /* 64px */
+
+  /* ── Radii — small & utilitarian; never pill-soft ───────────── */
+  --radius-xs: 3px;     /* code, tags                  */
+  --radius-sm: 4px;     /* buttons, inputs, cards      */
+  --radius-md: 8px;     /* larger panels               */
+  --radius-lg: 1em;     /* the .tfi-box double border   */
+  --radius-full: 999px; /* status dots, avatars only   */
+
+  /* ── Border widths ──────────────────────────────────────────── */
+  --border-1: 1px;      /* table hairlines             */
+  --border-2: 2px;      /* inputs, pre, accents        */
+  --border-8: 8px;      /* signature double-border box */
+
+  /* ── Shadows — used sparingly; brand prefers solid borders ──── */
+  --shadow-none: none;
+  --shadow-sm:  0 1px 0 rgba(23, 20, 38, 0.08);
+  --shadow-md:  0 2px 6px rgba(23, 20, 38, 0.12);
+  --shadow-panel: inset 0 0 0 1px rgba(244, 248, 238, 0.06); /* on black panels */
+
+  /* ── Focus ring ─────────────────────────────────────────────── */
+  --ring: 0 0 0 3px rgba(202, 79, 31, 0.35);
+}

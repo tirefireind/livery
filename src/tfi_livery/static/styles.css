@@ -1,0 +1,17 @@
+/* TireFire Industries — global stylesheet entry point.
+ * Consumers link THIS file. It is import-only by design; all real
+ * declarations live in the imported token files (and their @font-face /
+ * webfont closures).
+ *
+ * Imports are ABSOLUTE cairn URLs, not relative paths: cairn serves these
+ * via `/v1/ns/tfi/...` namespace aliases that 302-redirect to content-
+ * addressed blobs, so a *relative* @import would resolve against the post-
+ * redirect blob path and 404. Absolute URLs survive the redirect. Published
+ * by tools/publish.py; see fonts.lock.json / assets.lock.json. (When the CDN
+ * lands in front of cairn, swap the host here + in typography.css.)
+ */
+
+@import url('https://cairn.tirefireind.us/v1/ns/tfi/tokens/colors.css');
+@import url('https://cairn.tirefireind.us/v1/ns/tfi/tokens/typography.css');
+@import url('https://cairn.tirefireind.us/v1/ns/tfi/tokens/spacing.css');
+@import url('https://cairn.tirefireind.us/v1/ns/tfi/tokens/theme-dark.css');

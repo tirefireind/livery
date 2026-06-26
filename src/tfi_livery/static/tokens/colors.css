@@ -1,0 +1,74 @@
+/* TireFire Industries — Color tokens
+ * Palette lifted verbatim from the brand guidelines + shared tfi.css.
+ * DEC-inspired: bold, saturated switch colors on cream casing.
+ */
+
+:root {
+  /* ── Base palette (brand guideline hexes) ───────────────────── */
+  --tfi-black:       #171426; /* near-black indigo — panel / text   */
+  --tfi-red:         #bb2d2e; /* the FIRE red                        */
+  --tfi-orange:      #ca4f1f; /* primary brand orange                */
+  --tfi-yellow:      #eeb922; /* warning / accent yellow             */
+  --tfi-white:       #f4f8ee; /* paper white                         */
+  --tfi-blue:        #288bc2; /* link / info blue                    */
+  --tfi-green:       #a5c426; /* success / go green                  */
+  --tfi-light-grey:  #cacbca; /* hairlines, borders                  */
+  --tfi-dark-grey:   #9a9a9a; /* muted text                          */
+  --tfi-cream:       #f5f9ef; /* page background                     */
+
+  /* Tints / shades derived for hover & press states */
+  --tfi-orange-dark: #a8401a; /* orange pressed                      */
+  --tfi-red-dark:    #9a2425; /* red pressed                         */
+  --tfi-black-soft:  #2a2740; /* raised panel on black               */
+  --tfi-cream-2:     #ecf1e2; /* zebra / inset rows                  */
+
+  /* ── Steel ladder — the purple-tinted dark surfaces ─────────────
+     Lifted from the official Forgejo dark theme. TFI's dark mode is
+     NOT pure black: it is a warm indigo/steel ramp from #0b0914 up to
+     a near-white #e2dfec. steel-800 ≈ --tfi-black. */
+  --steel-900: #0b0914; /* navbar / footer / panel — blackest      */
+  --steel-850: #110e1e;
+  --steel-800: #17142a; /* body background                          */
+  --steel-750: #1e1b33; /* inset / code surfaces                    */
+  --steel-700: #26233a; /* cards, menus, secondary chrome           */
+  --steel-650: #2d2a47; /* inputs, active, fancy cards              */
+  --steel-600: #3a3656; /* hover, label bg                          */
+  --steel-550: #494567;
+  --steel-500: #5a557a;
+  --steel-450: #6a658b;
+  --steel-400: #76708e;
+  --steel-350: #8782a0; /* muted text on dark                       */
+  --steel-300: #9d98b1;
+  --steel-250: #afaac2;
+  --steel-200: #c2bed2;
+  --steel-150: #d3cfe0;
+  --steel-100: #e2dfec; /* body text on dark                        */
+
+  /* ── Semantic aliases ───────────────────────────────────────── */
+  --bg-page:         var(--tfi-cream);
+  --bg-inset:        var(--tfi-white);
+  --bg-zebra:        var(--tfi-cream-2);
+  --surface-card:    var(--tfi-white);
+  --surface-panel:   var(--tfi-black);     /* DEC front-panel look  */
+
+  --text-body:       var(--tfi-black);
+  --text-muted:      var(--tfi-dark-grey);
+  --text-inverse:    var(--tfi-white);
+  --text-link:       var(--tfi-blue);
+  --text-link-hover: var(--tfi-orange);
+
+  --border-hair:     var(--tfi-light-grey);
+  --border-strong:   var(--tfi-orange);
+
+  --accent:          var(--tfi-orange);
+  --accent-hover:    var(--tfi-red);
+  --accent-press:    var(--tfi-orange-dark);
+  --on-accent:       var(--tfi-white);   /* text/icon on an accent fill */
+
+  /* Status — maps to scoreboard semantics */
+  --status-ok:       var(--tfi-green);    /* ✓ deployed / approved  */
+  --status-warn:     var(--tfi-yellow);   /* awaiting / in review   */
+  --status-fail:     var(--tfi-red);      /* ✗ failed / changes req */
+  --status-idle:     var(--tfi-dark-grey);/* — not run / pending    */
+  --status-info:     var(--tfi-blue);
+}

@@ -1,0 +1,72 @@
+/* TireFire Industries — Typography tokens
+ *
+ * The products are monospace to the bone (Menlo / DejaVu Sans Mono).
+ * JetBrains Mono is loaded as a cross-platform webfont that matches the
+ * DejaVu feel; the native stack stays first so real installs win.
+ *
+ * The brand/display face in the guidelines is "Aaux Next" (Positype,
+ * commercial). It is NOT bundled. Hanken Grotesk is the nearest free
+ * humanist-sans substitute — see VISUAL FOUNDATIONS in readme.md. Swap in
+ * real Aaux Next webfonts to be exact.
+ *
+ * Webfonts are SELF-HOSTED from cairn (the TFI CAS/CDN), not Google Fonts:
+ * no runtime third-party dependency, no privacy leak, CDN-cacheable. The
+ * woff2 source files are vendored under assets/fonts/ and published to the
+ * `tfi` namespace by `tools/publish.py` (see fonts.lock.json). Latin subset
+ * only; add latin-ext / italic subsets there if a surface needs them.
+ */
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('https://cairn.tirefireind.us/v1/ns/tfi/fonts/jetbrains-mono-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: italic;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('https://cairn.tirefireind.us/v1/ns/tfi/fonts/jetbrains-mono-italic-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Hanken Grotesk';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('https://cairn.tirefireind.us/v1/ns/tfi/fonts/hanken-grotesk-latin.woff2') format('woff2');
+}
+
+:root {
+  /* ── Families ───────────────────────────────────────────────── */
+  --font-mono:    'JetBrains Mono', 'Menlo', 'Consolas', 'DejaVu Sans Mono', ui-monospace, monospace;
+  --font-display: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif; /* Aaux Next substitute */
+  --font-body:    var(--font-mono);   /* product UI is mono-first */
+
+  /* ── Type scale (rem) ───────────────────────────────────────── */
+  --text-xs:   0.75rem;   /* 12px — footnotes, table meta          */
+  --text-sm:   0.85rem;   /* 13.6px — table / control text         */
+  --text-base: 1rem;      /* 16px — body                           */
+  --text-md:   1.1rem;    /* 17.6px — section headings (h2)        */
+  --text-lg:   1.4rem;    /* 22px                                  */
+  --text-xl:   1.8rem;    /* 28.8px — page title (h1)              */
+  --text-2xl:  2.6rem;    /* 41.6px — hero                         */
+  --text-stat: 3.25rem;   /* 52px — big scoreboard numbers         */
+
+  /* ── Weights ────────────────────────────────────────────────── */
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-bold:   700;
+  --weight-black:  800;
+
+  /* ── Line heights ───────────────────────────────────────────── */
+  --leading-tight: 1.15;
+  --leading-snug:  1.35;
+  --leading-body:  1.6;
+
+  /* ── Tracking ───────────────────────────────────────────────── */
+  --tracking-tight: -0.01em;
+  --tracking-wide:  0.04em;   /* INDUSTRIES-style caps labels      */
+  --tracking-mega:  0.12em;
+}
