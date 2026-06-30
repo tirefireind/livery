@@ -174,6 +174,33 @@ label { font-weight: bold; }
   pointer-events: none;
 }
 
+/* ── Scoreboard ────────────────────────────────────────────────── */
+/* The topline stat strip every TireFire service leads with: a row of
+   label-over-value cells. Pair with .tfi-box for the bordered card, e.g.
+   `<div class="tfi-box status-box"><div class="item">
+      <span class="label">Queued</span><span class="value">3</span>
+   </div>…</div>`. One shared definition so doorman / deliverator /
+   rubberstamp / marge all read the same. */
+.status-box {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+.status-box .item {
+  display: flex;
+  flex-direction: column;
+}
+.status-box .label {
+  font-size: 0.7rem;
+  color: var(--tfi-dark-grey);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.status-box .value {
+  font-size: 1rem;
+  font-weight: bold;
+}
+
 /* ── Error ─────────────────────────────────────────────────────── */
 
 .error {
