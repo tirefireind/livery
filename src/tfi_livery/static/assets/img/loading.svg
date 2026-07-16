@@ -1,0 +1,115 @@
+<svg height="220" width="220" xmlns="http://www.w3.org/2000/svg">
+  <path id="yellow-left" class="yellow" fill="#eeb922"
+        d="
+           M30,10
+           h63
+           a20,20 0 0 1 20,20
+           v120
+           a-20,20 0 0 1 -20,20
+           h-63
+           a-20,-20 0 0 1 -20,-20
+           v -120
+           a20,-20 0 0 1 20,-20
+           z"
+        stroke-dasharray="76 418" />
+  <path id="yellow-right" class="yellow" fill="#eeb922"
+        d="
+           M187,10
+           h-55
+           a-20,20 0 0 0 -20,20
+           v120
+           a20,20 0 0 0 20,20
+           h55
+           a20,-20 0 0 0 20,-20
+           v-120
+           a-20,-20 0 0 0 -20,-20
+           z"
+        stroke-dasharray="183 295" />
+  <path id="red-left" class="red" fill="#ca4f1f"
+        d="
+           M30,28
+           h57
+           a5,5 0 0 1 5,5
+           v114
+           a-5,5 0 0 1 -5,5
+           h-57
+           a-5,-5 0 0 1 -5,-5
+           v-114
+           a5,-5 0 0 1 5,-5
+           z"
+        stroke-dasharray="159 216" />
+  <path id="red-upper-right" class="red" fill="#ca4f1f"
+        d="
+           M187,28
+           h-50
+           a-5,5 0 0 0 -5,5
+           v20
+           h55
+           a5,-5 0 0 0 5,-5
+           v-15
+           a-5,-5 0 0 0 -5,-5
+           z"
+        stroke-dasharray="132 32" />
+  <path id="red-lower-right" class="red" fill="#ca4f1f"
+        d="
+           M187,75
+           h-55
+           v53
+           a5,5 0 0 0 5,5
+           h50
+           a5,-5 0 0 0 5,-5
+           v-48
+           a-5,-5 0 0 0 -5,-5
+           z"
+        stroke-dasharray="107 133" />
+  <animate 
+      attributeName="stroke-dashoffset" 
+      dur="2s"
+      calcMode="spline"
+      timing-function="ease-in-out"
+      values="-494; 0; 0"
+      keyTimes="0; .8; 1"
+      keySplines=".8 .3 .3 1; 0 0 0 0"
+      begin="0s"
+      repeatCount="indefinite" />
+  <animate 
+      attributeName="stroke-dashoffset" 
+      dur="2s"
+      calcMode="spline"
+      timing-function="ease-in-out"
+      values="-476; 0; 0"
+      keyTimes="0; .8; 1"
+      keySplines=".8 .3 .3 1; 0 0 0 0"
+      begin="0s"
+      repeatCount="indefinite" />
+  <animate 
+      attributeName="stroke-dashoffset" 
+      dur="2s"
+      calcMode="spline"
+      timing-function="ease-in-out"
+      values="0; -375; -375"
+      keyTimes="0; .8; 1"
+      keySplines=".8 .3 .3 1; 0 0 0 0"
+      begin="0s"
+      repeatCount="indefinite" />
+  <animate 
+      attributeName="stroke-dashoffset" 
+      dur="2s"
+      calcMode="spline"
+      timing-function="ease-in-out"
+      values="0; -164; -164"
+      keyTimes="0; .8; 1"
+      keySplines=".8 .3 .3 1; 0 0 0 0"
+      begin="0s"
+      repeatCount="indefinite" />
+  <animate 
+      attributeName="stroke-dashoffset" 
+      dur="2s"
+      calcMode="spline"
+      timing-function="ease-in-out"
+      values="-240; 0; 0"
+      keyTimes="0; .8; 1"
+      keySplines=".8 .3 .3 1; 0 0 0 0"
+      begin="0s"
+      repeatCount="indefinite" />
+</svg>

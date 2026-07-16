@@ -1,0 +1,349 @@
+/*
+ * TireFire Industries — content-site livery ("bubbles").
+ *
+ * The variant of the TFI livery used by the prose/marketing Jekyll sites
+ * (arrdem.com, flowmetal.io, tirefireind.us, joe.tirefireind.us) — as opposed
+ * to the dashboard/service livery in tfi.css. This is the single source for
+ * that look: it's a faithful port of what those sites used to vendor
+ * per-repo under public/css/ (tfi.css + colors + fonts + bubbles-border +
+ * rouge; bubbles-shadow.css and notes.css were dead files and are dropped).
+ *
+ * Fonts are served from cairn (ns/tfi) instead of the old hard-coded
+ * https://flowmetal.io/public/font/ references, so every site loads one
+ * immutable, CORS-enabled copy. Published via tools/publish.py.
+ *
+ * Load a content site with a single <link> to this file's cairn URL; it pulls
+ * its own fonts. Keep this file's palette in sync with tokens/colors.css — the
+ * values are the same TFI brand colors, duplicated here so the sheet is
+ * self-contained (a content page never loads the dashboard tfi.css).
+ */
+
+/* ── palette (mirrors tokens/colors.css; kept inline so the sheet is standalone) */
+:root {
+    /* primary */
+    --tfi-black: #171426;
+    --tfi-red: #bb2d2e;
+    --tfi-orange: #ca4f1f;
+    --tfi-yellow: #eeb922;
+    --tfi-white: #f4f8ee;
+
+    /* secondary */
+    --tfi-blue: #288bc2;
+    --tfi-green: #a5c426;
+    --tfi-light-grey: #cacbca;
+    --tfi-dark-grey: #9a9a9a;
+    --tfi-cream: #f5f9ef;
+}
+
+/* ── fonts (Aaux Next + Berkeley Mono, self-hosted on cairn) ──────────────── */
+@font-face {
+    font-family: aaux next;
+    src: url('https://cairn.tirefireind.us/v1/ns/tfi/fonts/aaux-next-regular.woff2') format('woff2');
+    font-weight: light;
+    font-style: normal;
+}
+@font-face {
+    font-family: aaux next;
+    src: url('https://cairn.tirefireind.us/v1/ns/tfi/fonts/aaux-next-semibold.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: aaux next;
+    src: url('https://cairn.tirefireind.us/v1/ns/tfi/fonts/aaux-next-black.woff2') format('woff2');
+    font-weight: bold;
+    font-style: normal;
+}
+@font-face {
+    font-family: monospace;
+    src: url('https://cairn.tirefireind.us/v1/ns/tfi/fonts/berkeley-mono-regular.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: monospace;
+    src: url('https://cairn.tirefireind.us/v1/ns/tfi/fonts/berkeley-mono-bold.woff2') format('woff2');
+    font-weight: bold;
+    font-style: normal;
+}
+@font-face {
+    font-family: monospace;
+    src: url('https://cairn.tirefireind.us/v1/ns/tfi/fonts/berkeley-mono-italic.woff2') format('woff2');
+    font-weight: normal;
+    font-style: italic;
+}
+
+/* ── base / prose ────────────────────────────────────────────────────────── */
+body {
+    color: var(--tfi-black);
+    background-color: var(--tfi-cream);
+    align-content: center;
+
+    font-family: aaux next;
+    font-weight: normal;
+    font-style: normal;
+    font-size-adjust: from-font;
+    font-size: 26px;
+
+    padding: 0;
+}
+
+.wrapper {
+    min-height: calc(100vh - 12em);
+    margin: auto;
+    max-width: 80ch;
+    min-width: 50ch;
+}
+
+h1, h2, h3, h4, h5, b {
+    font-weight: bold;
+    text-decoration: underline;
+    margin: 1em 0;
+}
+
+h1 + hr, h2 + hr, h3 + hr, h4 + hr, h5 + hr {
+    margin-top: -1.5em;
+}
+
+h1.title {
+    margin-top: 0;
+}
+
+.hero {
+    display: block;
+}
+
+.hero a {
+    display: block;
+    text-decoration: none;
+    color: var(--tfi-black);
+}
+
+#logo {
+    margin-left: auto;
+    margin-top: auto;
+    margin-bottom: auto;
+    height: 120px;
+}
+
+.wrapper .main img {
+    max-width: 50ch;
+}
+
+a {
+    color: var(--tfi-blue);
+}
+
+.subheading {
+    background: var(--tfi-grey);
+    border-left: solid;
+    font-style: italic;
+    padding: 1em;
+}
+
+.mb-1 {
+    margin-bottom: 1em;
+}
+
+code {
+    font-family: monospace;
+    font-size-adjust: 0.4;
+}
+
+@supports (-webkit-touch-callout: none) {
+    /* iOS renders Berkeley Mono larger; nudge it down. */
+    code {
+        font-size-adjust: 0.3;
+    }
+}
+
+pre code {
+    min-width: 40em;
+}
+
+blockquote {
+    border-left: var(--tfi-dark-grey) 0.5em solid;
+    background: var(--tfi-light-grey);
+    padding: 0.25em 1em;
+    font-style: italic;
+}
+
+path {
+    stroke-width: 15px;
+    fill: transparent;
+}
+
+/* .yellow carries both a text color (from colors.css) and an SVG stroke (from
+ * the old tfi.css) — the loading-spinner's yellow arcs rely on the stroke. */
+.yellow {
+    color: var(--tfi-yellow);
+    stroke: var(--tfi-yellow);
+}
+
+.orange {
+    color: var(--tfi-orange);
+}
+
+.blue {
+    color: var(--tfi-blue);
+}
+
+.red {
+    stroke: var(--tfi-orange);
+}
+
+#loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    display: flex; /* center the spinner */
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    backdrop-filter: blur(20px);
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ── bubbles (nested-border "double bubble" casing) ──────────────────────── */
+.bubble-orange {
+    border-radius: 1.25em 1.25em;
+    border: 1em solid var(--tfi-orange);
+    padding: 1em;
+}
+
+.bubble-yellow {
+    border-radius: 1.25em 1.25em;
+    border: 1em solid var(--tfi-yellow);
+    padding: 1em;
+}
+
+.bubble-double, .double-bubble-yo {
+    position: relative;
+    border: 1em solid var(--tfi-orange);
+    border-radius: 2em;
+    padding: 1em;
+    margin: 1.25em;
+}
+
+.bubble-double:before, .double-bubble-yo:before {
+    content: '';
+    position: absolute;
+    inset: -2.25em;
+    border: 1em solid var(--tfi-yellow);
+    border-radius: 3em;
+    z-index: -1; /* sit behind, not over, the content */
+}
+
+.double-bubble-oy {
+    position: relative;
+    border: 1em solid var(--tfi-yellow);
+    border-radius: 1em;
+    padding: 1.5em;
+    margin: 1.25em;
+}
+
+.double-bubble-yo:before {
+    content: '';
+    position: absolute;
+    inset: -2.25em;
+    border: 1em solid var(--tfi-orange);
+    border-radius: 2em;
+    z-index: -1;
+}
+
+.no-top-border {
+    margin-top: 0;
+}
+.no-top-border, .no-top-border:before {
+    border-top: none;
+    border-top-left-radius: 0 !important;
+    border-top-right-radius: 0 !important;
+}
+.no-top-border:before {
+    top: 0em !important;
+}
+
+.no-bottom-border {
+    margin-bottom: 0;
+}
+.no-bottom-border, .no-bottom-border:before {
+    border-bottom: none;
+    border-bottom-right-radius: 0 !important;
+    border-bottom-left-radius: 0 !important;
+}
+.no-bottom-border:before {
+    bottom: 0em !important;
+}
+
+.no-right-border {
+    margin-right: 0;
+}
+.no-right-border, .no-right-border:before {
+    border-right: none;
+    border-top-right-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+}
+.no-right-border:before {
+    right: 0em !important;
+}
+
+.no-left-border {
+    margin-left: 0;
+}
+.no-left-border, .no-left-border:before {
+    border-left: none;
+    border-top-left-radius: 0 !important;
+    border-bottom-left-radius: 0 !important;
+}
+.no-left-border:before {
+    left: 0em !important;
+}
+
+/* ── code highlighting (Jekyll rouge tokens) ─────────────────────────────── */
+.highlight {
+    background: var(--tfi-cream);
+}
+
+.highlight .k {
+    color: var(--tfi-orange);
+    font-weight: bold;
+}
+
+.highlight .nf {
+    color: var(--tfi-blue);
+}
+
+.highlight .n {
+    color: var(--tfi-black);
+}
+
+.highlight .c,
+.highlight .c1 {
+    color: var(--tfi-dark-grey);
+    font-style: italic;
+}
+.highlight .c::first-letter,
+.highlight .c1::first-letter {
+    color: var(--tfi-black);
+}
+
+/* constants like None */
+.highlight .bp {
+    color: color-mix(in srgb, var(--tfi-blue), black 30%);
+}
+
+.highlight .s,
+.highlight .sh {
+    color: color-mix(in srgb, var(--tfi-green), black 15%);
+}
