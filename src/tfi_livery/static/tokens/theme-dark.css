@@ -44,8 +44,8 @@
 
     --status-ok:      #b8d247;
     --status-warn:    #f2cb55;
-    --status-fail:    #d04546;
-    --status-idle:    var(--steel-350);
+    --status-fail:    #da6c6d;  /* was #d04546 — 3.34:1 on --steel-700 cards */
+    --status-idle:    #8e8aa6;  /* was --steel-350 — 4.14:1 on cards */
     --status-info:    #4ea3d0;
 
     --ring:           0 0 0 3px rgba(229, 136, 99, 0.40);
@@ -78,8 +78,8 @@
 
   --status-ok:      #b8d247;
   --status-warn:    #f2cb55;
-  --status-fail:    #d04546;
-  --status-idle:    var(--steel-350);
+  --status-fail:    #da6c6d;  /* was #d04546 — 3.34:1 on --steel-700 cards */
+  --status-idle:    #8e8aa6;  /* was --steel-350 — 4.14:1 on cards */
   --status-info:    #4ea3d0;
 
   --ring:           0 0 0 3px rgba(229, 136, 99, 0.40);

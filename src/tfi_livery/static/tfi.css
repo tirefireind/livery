@@ -9,12 +9,19 @@
   --tfi-black: #171426;
   --tfi-red: #bb2d2e;
   --tfi-orange: #ca4f1f;
+  --tfi-orange-dark: #a8401a; /* pressed; also th text — 5.35:1 */
   --tfi-yellow: #eeb922;
   --tfi-white: #f4f8ee;
-  --tfi-blue: #288bc2;
+  /* Darkened from #288bc2 — 3.28:1 as link text, now 4.53:1. */
+  --tfi-blue: #2173a1;
   --tfi-green: #a5c426;
   --tfi-light-grey: #cacbca;
-  --tfi-dark-grey: #9a9a9a;
+  /* Darkened from #9a9a9a. Its documented job is muted text, and it failed at
+   * it: 2.45:1 on --bg-zebra, against the 4.5:1 WCAG AA needs for the small
+   * text it's always used for. ~290 instances across the dashboards alone —
+   * scoreboard labels, shas, "queued", "✓ deployed", every tagline. Now
+   * 4.56:1. Only ever a text colour; hairlines are --tfi-light-grey. */
+  --tfi-dark-grey: #6c6c6c;
   --tfi-cream: #f5f9ef;
   --mono: 'Menlo', 'Consolas', 'DejaVu Sans Mono', monospace;
 }
@@ -65,6 +72,44 @@ h2 {
 
 p { color: var(--tfi-black); }
 
+/* ── Masthead ───────────────────────────────────────────────────────────────
+ * See design-system/components/core/Masthead.prompt.md. Formalises the header
+ * the dashboards already hand-roll (icon + bold wordmark + muted tagline) and
+ * adds the nav slot they lacked. Same class names as content.css, so a page
+ * gets the same masthead in either livery. */
+
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--tfi-light-grey);
+}
+
+.masthead-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: var(--tfi-black);
+  font-weight: bold;
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.masthead-brand:hover { color: var(--tfi-black); text-decoration: none; }
+.masthead-brand img { height: 1.5em; width: auto; display: block; }
+.masthead-brand small { color: var(--tfi-dark-grey); font-size: 0.62em; font-weight: normal; }
+
+.masthead-nav { display: flex; align-items: center; gap: 1rem; font-size: 0.85rem; }
+.masthead-nav a { font-weight: bold; }
+.masthead-nav a[data-external]::after { content: " ↗"; color: var(--tfi-dark-grey); }
+
+
+
 a { color: var(--tfi-blue); text-decoration: none; }
 a:hover { color: var(--tfi-orange); text-decoration: underline; }
 
@@ -101,7 +146,10 @@ table {
 
 th {
   text-align: left;
-  color: var(--tfi-orange);
+  /* --tfi-orange is 3.92:1 here and this is 13.6px bold, which needs 4.5.
+   * Don't darken --tfi-orange itself — it's the piping, borders and hovers.
+   * The palette already carries a darker orange; 5.35:1. */
+  color: var(--tfi-orange-dark, #a8401a);
   border-bottom: 2px solid var(--tfi-orange);
   padding: 0.4rem 0.6rem;
   font-weight: bold;

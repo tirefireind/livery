@@ -10,10 +10,10 @@
   --tfi-orange:      #ca4f1f; /* primary brand orange                */
   --tfi-yellow:      #eeb922; /* warning / accent yellow             */
   --tfi-white:       #f4f8ee; /* paper white                         */
-  --tfi-blue:        #288bc2; /* link / info blue                    */
+  --tfi-blue:        #2173a1; /* link / info blue — 4.53:1 as text   */
   --tfi-green:       #a5c426; /* success / go green                  */
   --tfi-light-grey:  #cacbca; /* hairlines, borders                  */
-  --tfi-dark-grey:   #9a9a9a; /* muted text                          */
+  --tfi-dark-grey:   #6c6c6c; /* muted text — 4.56:1 on --bg-zebra   */
   --tfi-cream:       #f5f9ef; /* page background                     */
 
   /* Tints / shades derived for hover & press states */
@@ -65,10 +65,16 @@
   --accent-press:    var(--tfi-orange-dark);
   --on-accent:       var(--tfi-white);   /* text/icon on an accent fill */
 
-  /* Status — maps to scoreboard semantics */
-  --status-ok:       var(--tfi-green);    /* ✓ deployed / approved  */
-  --status-warn:     var(--tfi-yellow);   /* awaiting / in review   */
-  --status-fail:     var(--tfi-red);      /* ✗ failed / changes req */
-  --status-idle:     var(--tfi-dark-grey);/* — not run / pending    */
-  --status-info:     var(--tfi-blue);
+  /* Status — maps to scoreboard semantics.
+   * These are *text* colours: a Badge renders 12px bold, which needs WCAG AA
+   * 4.5:1. The raw brand hues don't clear it on light surfaces — green 1.85:1,
+   * yellow 1.68:1 — so ok/warn are ink-grade variants rather than the hues
+   * themselves. The hues stay pure for fills, borders and the piping.
+   * theme-dark.css re-lightens all of these for dark surfaces; that is exactly
+   * why it exists. */
+  --status-ok:       #657817;             /* ✓ deployed / approved — 4.59:1 */
+  --status-warn:     #8c6d14;             /* awaiting / in review  — 4.52:1 */
+  --status-fail:     var(--tfi-red);      /* ✗ failed / changes req — 5.53:1 */
+  --status-idle:     var(--tfi-dark-grey);/* — not run / pending    — 4.56:1 */
+  --status-info:     var(--tfi-blue);     /* 4.53:1 */
 }

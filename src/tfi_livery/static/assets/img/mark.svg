@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<!-- The bare TF monogram: icon.svg with its eight 'TIRE FIRE' caption
+     letterforms (g923/g927/g931/g935/g939/g943/g947/g951) removed and the
+     viewBox tightened to the monogram. icon.svg is a stacked lockup, not a
+     mark: below ~60px tall its caption renders at ~4px and turns to mush,
+     and beside a live wordmark it says the name twice. Use this in
+     mastheads; use icon.svg/logo.svg where the lockup has room to breathe. -->
+<svg
+   width="75.003166mm"
+   height="55.765800mm"
+   viewBox="-9.0000 -9.0000 75.003166 55.765800"
+   version="1.1"
+   id="svg3220"
+   inkscape:version="1.2.2 (b0a8486541, 2022-12-01)"
+   sodipodi:docname="icon.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview3222"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     showgrid="false"
+     inkscape:zoom="0.78216891"
+     inkscape:cx="-148.30556"
+     inkscape:cy="242.91428"
+     inkscape:window-width="1920"
+     inkscape:window-height="1050"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="g893" />
+  <defs
+     id="defs3217">
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath85">
+      <path
+         d="M 0,272.452 H 574.799 V 0 H 0 Z"
+         id="path83" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath901">
+      <path
+         d="M 0,272.452 H 263.872 V 0 H 0 Z"
+         id="path899" />
+    </clipPath>
+  </defs>
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-131.95199,-84.083858)">
+    <g
+       id="g893"
+       inkscape:groupmode="layer"
+       inkscape:label="Page 8"
+       transform="matrix(0.35277776,0,0,-0.35277776,113.90945,163.75804)">
+      <g
+         id="g895">
+        <g
+           id="g897"
+           clip-path="url(#clipPath901)">
+          <g
+             id="g903"
+             transform="translate(25.6324,249.5889)">
+            <path
+               d="m 0,0 v -15.325 c 0,-0.97 0.801,-1.771 1.771,-1.771 h 73.571 c 6.808,0 12.88,-3.162 16.822,-8.116 1.813,6.745 5.164,12.859 9.654,17.96 -6.724,5.65 -15.367,9.023 -24.811,9.023 H 1.771 C 0.801,1.771 0,0.97 0,0"
+               style="fill:#eeb922;fill-opacity:1;fill-rule:nonzero;stroke:none"
+               id="path905" />
+          </g>
+          <g
+             id="g907"
+             transform="translate(167.8736,159.7139)">
+            <path
+               d="m 0,0 v -64.662 c 0,-0.976 -0.791,-1.766 -1.767,-1.766 h -15.324 c -0.975,0 -1.765,0.79 -1.765,1.766 V 0 c 0,0.976 0.79,1.766 1.765,1.766 H -1.767 C -0.791,1.766 0,0.976 0,0"
+               style="fill:#cb4f1f;fill-opacity:1;fill-rule:nonzero;stroke:none"
+               id="path909" />
+          </g>
+          <g
+             id="g911"
+             transform="translate(238.231,225.9355)">
+            <path
+               d="m 0,0 v -15.317 c 0,-0.978 -0.792,-1.77 -1.77,-1.77 h -67.251 c -0.978,0 -1.77,-0.792 -1.77,-1.769 v -34.108 c -0.313,-0.382 -0.798,-0.624 -1.336,-0.624 h -15.318 c -0.98,0 -1.769,0.798 -1.769,1.77 v 31.686 c 0,14.26 5.187,21.902 21.901,21.902 H -1.77 C -0.792,1.77 0,0.978 0,0"
+               style="fill:#cb4f1f;fill-opacity:1;fill-rule:nonzero;stroke:none"
+               id="path913" />
+          </g>
+          <g
+             id="g915"
+             transform="translate(238.2398,249.584)">
+            <path
+               d="m 0,0 v -15.325 c 0,-0.976 -0.79,-1.766 -1.766,-1.766 h -73.566 c -11.862,0 -21.48,-9.617 -21.48,-21.48 v -115.961 c 0,-0.976 -0.791,-1.766 -1.765,-1.766 h -15.325 c -0.975,0 -1.766,0.79 -1.766,1.766 v 117.62 c 0,21.361 17.316,38.678 38.678,38.678 H -1.766 C -0.79,1.766 0,0.975 0,0"
+               style="fill:#eeb922;fill-opacity:1;fill-rule:nonzero;stroke:none"
+               id="path917" />
+          </g>
+          <g
+             id="g919"
+             transform="translate(115.2808,205.8096)">
+            <path
+               d="m 0,0 v -110.75 c 0,-0.977 -0.788,-1.776 -1.765,-1.776 h -15.322 c -0.541,0 -1.33,0.941 -1.33,1.894 V 1.271 c 0,0.977 -0.8,1.765 -1.777,1.765 h -67.254 c -0.977,0 -1.766,0.801 -1.766,1.777 v 15.311 c 0,0.977 0.789,1.777 1.766,1.777 H -21.9 C -5.189,21.901 0,14.252 0,0"
+               style="fill:#cb4f1f;fill-opacity:1;fill-rule:nonzero;stroke:none"
+               id="path921" />
+          </g>
+          <g
+             id="g955"
+             transform="translate(213.2359,188.0635)">
+            <path
+               d="m 0,0 v -14.499 c 0,-1.128 -0.915,-2.043 -2.043,-2.043 h -60.131 c -1.129,0 -2.044,0.915 -2.044,2.043 V 0 c 0,1.128 0.915,2.043 2.044,2.043 H -2.043 C -0.915,2.043 0,1.128 0,0"
+               style="fill:#cb4f1f;fill-opacity:1;fill-rule:nonzero;stroke:none"
+               id="path957" />
+          </g>
+          <g
+             id="g959"
+             transform="translate(213.2359,163.9404)">
+            <path
+               d="m 0,0 v -14.499 c 0,-1.128 -0.915,-2.043 -2.043,-2.043 h -60.131 c -1.129,0 -2.044,0.915 -2.044,2.043 V 0 c 0,1.128 0.915,2.043 2.044,2.043 H -2.043 C -0.915,2.043 0,1.128 0,0"
+               style="fill:#cb4f1f;fill-opacity:1;fill-rule:nonzero;stroke:none"
+               id="path961" />
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,9 +1,9 @@
 {
   "assets": {
     "content.css": {
-      "sha256": "251e2dbf586bfdf28dff50c68df3ce40bce56bba323d2a53752bacf79741d677",
-      "sha3_256": "0213fc73a567669eba5a38864d303cd9a07762c5378334399eb8df661ee1b743",
-      "size": 7969,
+      "sha256": "ba2a36c5ba96b01b04f88577f689a857afe5a1da0538eddba34b2f9e0cb4b97a",
+      "sha3_256": "2b0e4f866352376057c945af4413098b77a0ac779c77f1c9f660a560b53379a5",
+      "size": 21500,
       "url": "https://cairn.tirefireind.us/v1/ns/tfi/content.css"
     },
     "fonts/aaux-next-black.woff2": {
@@ -90,6 +90,18 @@
       "size": 10770,
       "url": "https://cairn.tirefireind.us/v1/ns/tfi/img/icon.svg"
     },
+    "img/joe-logo-1024.png": {
+      "sha256": "b28e1dd4be14be666375b453ca9e6b74ecdc7dc7a52b7467496eafa1753b08df",
+      "sha3_256": "6957a0f34f70964a2dd1a56bd80490c89f582cf6c5d53f074644ab328835b7ab",
+      "size": 36258,
+      "url": "https://cairn.tirefireind.us/v1/ns/tfi/img/joe-logo-1024.png"
+    },
+    "img/joe-mark.svg": {
+      "sha256": "620679ce64c8a923bfe987b1e4c87fc630590a594513525b14da8fc08df598c4",
+      "sha3_256": "7ae46123d559c6c76d580ac9f46431cf7dabf55ff80c72a3d645eb2a654c93ec",
+      "size": 992,
+      "url": "https://cairn.tirefireind.us/v1/ns/tfi/img/joe-mark.svg"
+    },
     "img/loading.svg": {
       "sha256": "967785f18f9c0489bd7f520fffa1618f01e78f87454189b6a6400b69d5e73222",
       "sha3_256": "c3a3c3ef2c86082542bafe6672b5dd53dee19ef11090a1b9974e31d303129e59",
@@ -101,6 +113,12 @@
       "sha3_256": "51120f066b00b928d067899908b81e66f800fbc330ea7f31486da718f4aaffaf",
       "size": 17125,
       "url": "https://cairn.tirefireind.us/v1/ns/tfi/img/logo.svg"
+    },
+    "img/mark.svg": {
+      "sha256": "43c3fa827c14ed31ed3ccd5825fbe904a89e87d18174bb011fa98bcf5594a5a8",
+      "sha3_256": "9bc66b09f5db7f2f15d9f7bd559c70f9fca8161837032a8f0f8ddf28542a0a34",
+      "size": 5775,
+      "url": "https://cairn.tirefireind.us/v1/ns/tfi/img/mark.svg"
     },
     "img/spin-once.svg": {
       "sha256": "7f23fd1aac78f48ab2f753cbcb9d92469865af94a4d47020f7662cad28959a63",
@@ -115,15 +133,15 @@
       "url": "https://cairn.tirefireind.us/v1/ns/tfi/styles.css"
     },
     "tfi.css": {
-      "sha256": "2815b5580a705a26dcb1dd40f70513976b6e5d823c8fe46cdd25cce47ec85366",
-      "sha3_256": "42d96a4a411e1d52025bed7281c345d9c92cef1ee1c6c1c7218f0b970ac04cc1",
-      "size": 6044,
+      "sha256": "1977e696924301c5fdf73633603512824570916a1674709c8a182187cd501cad",
+      "sha3_256": "5c5a80cd1f41f7e044d8e988eefe838007dc8bc745cb6b5e2f9eece0a94ca59d",
+      "size": 8149,
       "url": "https://cairn.tirefireind.us/v1/ns/tfi/tfi.css"
     },
     "tokens/colors.css": {
-      "sha256": "3f7d9e26b2f95965816eb968bc052266bd1c2bb674f16748473f1d04af067560",
-      "sha3_256": "2a1d316bb559c45b8c3e105f4d8b0fb3dad76e45a96fb6f589dfa070fc35db20",
-      "size": 3702,
+      "sha256": "81279787127efbc45ea8cb81785de1c3b09c3e41862f294d5f23322d99bf0164",
+      "sha3_256": "d217368bf251646368571a1f5254baeca9f93543438e9a3a9ac8d6f586053fcd",
+      "size": 4175,
       "url": "https://cairn.tirefireind.us/v1/ns/tfi/tokens/colors.css"
     },
     "tokens/spacing.css": {
@@ -133,9 +151,9 @@
       "url": "https://cairn.tirefireind.us/v1/ns/tfi/tokens/spacing.css"
     },
     "tokens/theme-dark.css": {
-      "sha256": "bb1d3a351213b9150f0b52691556dc2bdd590da2b31961f5b89130acea18f7f9",
-      "sha3_256": "831f3191a654f640b0bd1cd26d104c799cdf222d7ce0f6cb83f16b6a4818181d",
-      "size": 4037,
+      "sha256": "5cd11c2f822d335fc0d7976c8fbfdc74d29597ab404874332c2be906ce6dc3fd",
+      "sha3_256": "9404b1e7e3201282eca35c67891375b74932f8f258952aa47a2830079fe23fd1",
+      "size": 4207,
       "url": "https://cairn.tirefireind.us/v1/ns/tfi/tokens/theme-dark.css"
     },
     "tokens/typography.css": {
