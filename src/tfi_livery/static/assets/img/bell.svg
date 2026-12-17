@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="24" height="24" role="img" aria-label="notifications">
+  <!-- The notification bell in the favicon's hand: thick round-capped lanes, no outlines, and the
+       same red-orange-amber ramp from the top down. Red hanger and dome, the orange rim as a lane,
+       the amber clapper as the favicon's last stroke. Holds its shape at 16px. -->
+  <g fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="#bb2d2e" d="M50,8 V15"/>
+    <path stroke="#bb2d2e" d="M20,69 Q28,63 28,46 Q28,19 50,19 Q72,19 72,46 Q72,63 80,69"/>
+    <path stroke="#ca4f1f" d="M12,74 H88"/>
+    <path stroke="#eeb922" d="M43,89 H57"/>
+  </g>
+</svg>

@@ -23,7 +23,71 @@
    * 4.56:1. Only ever a text colour; hairlines are --tfi-light-grey. */
   --tfi-dark-grey: #6c6c6c;
   --tfi-cream: #f5f9ef;
+  /* Text that says a figure moved the right or wrong way, or is waiting on someone. --tfi-green
+   * and --tfi-yellow are fills (2.0:1 and 1.7:1 as text on cream); these read at 5.3 and 5.1. */
+  --tfi-good: #55700f;
+  --tfi-caution: #8a6300;
   --mono: 'Menlo', 'Consolas', 'DejaVu Sans Mono', monospace;
+}
+
+/* ── Dark palette (opt-in) ─────────────────────────────────────── */
+/* Pages written against tfi.css use the base palette as roles: cream is the page, white the card
+ * or input, black the ink, light-grey the hairline, dark-grey the muted text. tokens/theme-dark.css
+ * re-points the *semantic* aliases, which none of them use, so here the same roles move onto the
+ * same steel ladder (tokens/colors.css) and the brand hues lift for dark ground.
+ *
+ * Opt in on the root, so no site flips just because tfi.css changed:
+ *   <html data-tfi-theme="auto">   follow the OS
+ *   <html data-tfi-theme="dark">   always dark          (and "light" to force light)
+ *
+ * Every pairing pages use clears WCAG AA on steel-800 (page) and steel-700 (card): ink 13.7/11.6,
+ * muted 6.5/5.5, link 6.4/5.4, orange-dark 5.8/4.9 (also as a fill under card-coloured text),
+ * red 5.4/4.6; hairlines 3.8/3.2 — 3:1, because an input's outline is its only edge when the
+ * input is card-coloured too. Recheck with the same pairs when changing a value. */
+@media (prefers-color-scheme: dark) {
+  :root[data-tfi-theme="auto"] {
+    color-scheme: dark;
+    --tfi-cream: #17142a;       /* steel-800: page */
+    --tfi-cream-2: #1e1b33;     /* steel-750: zebra, inset */
+    --tfi-white: #26233a;       /* steel-700: cards, inputs, text on accent fills */
+    --tfi-black: #e2dfec;       /* steel-100: ink */
+    --tfi-black-soft: #2d2a47;  /* steel-650 */
+    --tfi-light-grey: #76708e;  /* steel-400: hairlines, input outlines */
+    --tfi-dark-grey: #9d98b1;   /* steel-300: muted text */
+    --tfi-blue: #4ea3d0;
+    --tfi-orange: #e58863;
+    --tfi-orange-dark: #de7650;
+    --tfi-red: #da6c6d;
+    --tfi-red-dark: #bb2d2e;
+    --tfi-green: #b8d247;
+    --tfi-yellow: #f2cb55;
+    --tfi-good: #b8d247;
+    --tfi-caution: #f2cb55;
+  }
+}
+
+:root[data-tfi-theme="dark"] {
+  color-scheme: dark;
+  --tfi-cream: #17142a;
+  --tfi-cream-2: #1e1b33;
+  --tfi-white: #26233a;
+  --tfi-black: #e2dfec;
+  --tfi-black-soft: #2d2a47;
+  --tfi-light-grey: #76708e;
+  --tfi-dark-grey: #9d98b1;
+  --tfi-blue: #4ea3d0;
+  --tfi-orange: #e58863;
+  --tfi-orange-dark: #de7650;
+  --tfi-red: #da6c6d;
+  --tfi-red-dark: #bb2d2e;
+  --tfi-green: #b8d247;
+  --tfi-yellow: #f2cb55;
+  --tfi-good: #b8d247;
+  --tfi-caution: #f2cb55;
+}
+
+:root[data-tfi-theme="light"] {
+  color-scheme: light;
 }
 
 /* ── Reset & base ──────────────────────────────────────────────── */
@@ -135,6 +199,151 @@ pre {
   color: var(--tfi-black);
 }
 
+/* ── Menu button ───────────────────────────────────────────────── */
+/* Three red bars that spin into a cross (tentacles' TireFire nav, as a kit part). A real
+ * <button> whose aria-expanded drives it, not a hidden checkbox, so it's focusable, announced
+ * and scriptable:
+ *   <button class="tfi-menu-button" aria-expanded="false" aria-label="Open menu">
+ *     <span class="tfi-menu-bars" aria-hidden="true"></span></button>
+ * Flip aria-expanded (and the label) when the menu opens. */
+.tfi-menu-button {
+  --tfi-menu-bar: 30px;
+  --tfi-menu-weight: 4px;
+  --tfi-menu-gap: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.tfi-menu-bars,
+.tfi-menu-bars::before,
+.tfi-menu-bars::after {
+  display: block;
+  width: var(--tfi-menu-bar);
+  height: var(--tfi-menu-weight);
+  border-radius: 2px;
+  background-color: var(--tfi-red);
+  transition: transform 400ms cubic-bezier(0.23, 1, 0.32, 1), margin 400ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 200ms;
+}
+
+.tfi-menu-bars {
+  position: relative;
+}
+
+.tfi-menu-bars::before,
+.tfi-menu-bars::after {
+  content: '';
+  position: absolute;
+}
+
+.tfi-menu-bars::before { margin-top: calc(-1 * var(--tfi-menu-gap)); }
+.tfi-menu-bars::after { margin-top: var(--tfi-menu-gap); }
+
+.tfi-menu-button[aria-expanded="true"] .tfi-menu-bars { background-color: transparent; }
+.tfi-menu-button[aria-expanded="true"] .tfi-menu-bars::before { margin-top: 0; transform: rotate(405deg); }
+.tfi-menu-button[aria-expanded="true"] .tfi-menu-bars::after { margin-top: 0; transform: rotate(-405deg); }
+
+/* The bars are the whole affordance: no fill on hover or press (tfi's button:hover would paint
+ * it red) and no iOS tap flash. Keyboard focus still gets a ring. */
+.tfi-menu-button,
+.tfi-menu-button:hover,
+.tfi-menu-button:active {
+  background: transparent;
+  box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tfi-menu-button:focus-visible {
+  outline: 2px solid var(--tfi-orange);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tfi-menu-bars,
+  .tfi-menu-bars::before,
+  .tfi-menu-bars::after { transition: none; }
+}
+
+/* ── Notification bell ─────────────────────────────────────────── */
+/* assets/img/bell.svg (inlined below, so the stylesheet works from wherever it is served), the
+ * favicon's ramp as a bell. Quiet (grey) until whatever holds it says
+ * something is waiting, then full colour with one short ring:
+ *   <button aria-label="Notifications, 2 pending" data-pending="true">
+ *     <span class="tfi-bell" aria-hidden="true"></span> <span class="count">2</span></button>
+ * The ring replays each time data-pending turns true. */
+.tfi-bell {
+  display: inline-block;
+  flex: none;
+  width: 1.4rem;
+  height: 1.4rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath stroke='%23bb2d2e' d='M50,8 V15'/%3E%3Cpath stroke='%23bb2d2e' d='M20,69 Q28,63 28,46 Q28,19 50,19 Q72,19 72,46 Q72,63 80,69'/%3E%3Cpath stroke='%23ca4f1f' d='M12,74 H88'/%3E%3Cpath stroke='%23eeb922' d='M43,89 H57'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+  filter: grayscale(1);
+  opacity: .8;
+  transform-origin: 50% 12%;
+  transition: filter 200ms, opacity 200ms;
+}
+
+[data-pending="true"] > .tfi-bell,
+.tfi-bell[data-pending="true"] {
+  filter: none;
+  opacity: 1;
+  animation: tfi-bell-ring 900ms cubic-bezier(0.36, 0.07, 0.19, 0.97) 1;
+}
+
+/* Open, like the gear: full colour while its sheet is out, without ringing again. */
+[aria-expanded="true"] > .tfi-bell {
+  filter: none;
+  opacity: 1;
+}
+
+@keyframes tfi-bell-ring {
+  0%, 100% { rotate: 0deg; }
+  15% { rotate: 14deg; }
+  30% { rotate: -12deg; }
+  45% { rotate: 9deg; }
+  60% { rotate: -6deg; }
+  75% { rotate: 3deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tfi-bell { animation: none !important; }
+}
+
+/* ── View-settings gear ────────────────────────────────────────── */
+/* assets/img/gear.svg (inlined below, like the bell), the bell's sibling: the controls for what's on screen (as opposed to the
+ * menu, which goes elsewhere). Quiet grey on its button; full colour while its button is pressed
+ * or its panel open:
+ *   <button aria-label="Page controls" aria-expanded="false">
+ *     <span class="tfi-gear" aria-hidden="true"></span></button> */
+.tfi-gear {
+  display: inline-block;
+  flex: none;
+  width: 1.4rem;
+  height: 1.4rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath stroke='%23ca4f1f' stroke-width='9' d='M43.0,19.8 L44.4,10.4 L55.6,10.4 L57.0,19.8 L66.4,23.7 L74.1,18.1 L81.9,25.9 L76.3,33.6 L80.2,43.0 L89.6,44.4 L89.6,55.6 L80.2,57.0 L76.3,66.4 L81.9,74.1 L74.1,81.9 L66.4,76.3 L57.0,80.2 L55.6,89.6 L44.4,89.6 L43.0,80.2 L33.6,76.3 L25.9,81.9 L18.1,74.1 L23.7,66.4 L19.8,57.0 L10.4,55.6 L10.4,44.4 L19.8,43.0 L23.7,33.6 L18.1,25.9 L25.9,18.1 L33.6,23.7 Z'/%3E%3Ccircle stroke='%23bb2d2e' stroke-width='9' cx='50' cy='50' r='13'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+  filter: grayscale(1);
+  opacity: .8;
+  transition: filter 200ms, opacity 200ms, rotate 400ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+[aria-expanded="true"] > .tfi-gear,
+:active > .tfi-gear {
+  filter: none;
+  opacity: 1;
+  rotate: 45deg;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tfi-gear { transition: none; }
+}
+
 /* ── Tables ────────────────────────────────────────────────────── */
 
 table {
@@ -168,6 +377,20 @@ th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
 td.empty { text-align: center; color: var(--tfi-dark-grey); font-style: italic; }
 
 /* ── Forms & controls ──────────────────────────────────────────── */
+
+/* Every field takes the palette, at zero specificity so a page's own rules win: without it, fields
+ * tfi.css doesn't name (no type, search, textarea) fall back to the browser's, which in the dark
+ * palette is a black well whose placeholder reads like typed text. Placeholders are muted ink —
+ * the browser default fails AA in light too. */
+:where(input, select, textarea) {
+  background-color: var(--tfi-white);
+  color: var(--tfi-black);
+}
+
+:where(input, textarea)::placeholder {
+  color: var(--tfi-dark-grey);
+  opacity: 1;
+}
 
 select, input[type="number"], input[type="text"] {
   font-family: var(--mono);
@@ -222,6 +445,23 @@ label { font-weight: bold; }
   pointer-events: none;
 }
 
+/* On a phone the double border (8px + a ring 18px out, 1.5rem padding) spent a fifth of a 375px
+ * screen on frame. Same box, thinner rules; the margin still clears the ring. */
+@media (max-width: 760px) {
+  .tfi-box {
+    border-width: 5px;
+    border-radius: .8em;
+    padding: 1rem;
+    margin: 1.25rem 12px;
+  }
+
+  .tfi-box::before {
+    inset: -11px;
+    border-width: 5px;
+    border-radius: 1.1em;
+  }
+}
+
 /* ── Scoreboard ────────────────────────────────────────────────── */
 /* The topline stat strip every TireFire service leads with: a row of
    label-over-value cells. Pair with .tfi-box for the bordered card, e.g.
@@ -248,6 +488,215 @@ label { font-weight: bold; }
   font-size: 1rem;
   font-weight: bold;
 }
+
+/* ── Tally ─────────────────────────────────────────────────────── */
+/* The phone-first scoreboard. .status-box is a wrapping flex row: on a phone eight figures fall
+ * into ragged lines, the window is crammed into each label ("Merged · 7d") and nothing says whether
+ * a number moved the right way. A tally is a grid of tiles, two across on a phone and as many as
+ * fit wider, ruled like a table:
+ *
+ *   <h2 class="tfi-tally-caption">Last 7 days</h2>
+ *   <div class="tfi-tally">
+ *     <div class="tally" data-trend="worse">
+ *       <span class="tally-value">4.2h</span>
+ *       <span class="tally-label">Open to landed, p50</span>
+ *       <span class="tally-note">p90 9.8h</span>
+ *       <span class="tally-delta">▲ 1.1h on the week before</span>
+ *       <svg class="tally-spark" viewBox="0 0 7 10" preserveAspectRatio="none">…</svg>
+ *     </div>
+ *   </div>
+ *
+ * data-trend is better / worse / flat. The page decides it, because only the page knows whether
+ * up is good, and writes the arrow itself: the arrow says which way, the colour says how it went.
+ * The spark is drawn in currentColor (muted); give a mark class="now" to draw it in ink. */
+.tfi-tally-caption {
+  font-size: .8rem;
+  font-weight: bold;
+  color: var(--tfi-dark-grey);
+  margin: 1rem 0 .35rem;
+  border: 0;
+  padding: 0;
+}
+.tfi-tally {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: 1px;
+  margin: 0 0 1rem;
+  border: 1px solid var(--tfi-light-grey);
+  border-radius: .5rem;
+  overflow: hidden;
+  background: var(--tfi-white);
+}
+/* Rules come from each tile's right and bottom edges, clipped at the frame, so a short last row
+ * leaves blank paper rather than a grey hole. */
+.tfi-tally > .tally {
+  display: flex;
+  flex-direction: column;
+  gap: .1rem;
+  min-width: 0;
+  padding: .55rem .7rem .5rem;
+  background: var(--tfi-white);
+  box-shadow: 1px 0 0 var(--tfi-light-grey), 0 1px 0 var(--tfi-light-grey), 1px 1px 0 var(--tfi-light-grey);
+}
+.tally-value {
+  order: -1;
+  font-size: 1.4rem;
+  font-weight: bold;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tally-label {
+  font-size: .8rem;
+  line-height: 1.25;
+  color: var(--tfi-dark-grey);
+}
+.tally-delta {
+  font-size: .75rem;
+  line-height: 1.25;
+  color: var(--tfi-dark-grey);
+  font-variant-numeric: tabular-nums;
+}
+.tally-note {
+  font-size: .75rem;
+  line-height: 1.25;
+  color: var(--tfi-dark-grey);
+}
+.tally[data-trend="better"] .tally-delta { color: var(--tfi-good); }
+.tally[data-trend="worse"] .tally-delta { color: var(--tfi-red); }
+.tally[data-tone="you"] .tally-value { color: var(--tfi-red); }
+.tally-spark {
+  display: block;
+  width: 100%;
+  height: 1.1rem;
+  margin-top: .25rem;
+  color: var(--tfi-light-grey);
+  fill: currentColor;
+}
+.tally-spark .now { fill: var(--tfi-dark-grey); }
+
+/* What is holding the line up, when something is. Leave it out when nothing is. */
+.tfi-tally-banner {
+  margin: .5rem 0 .75rem;
+  padding: .5rem .75rem;
+  border: 1px solid var(--tfi-light-grey);
+  border-left: 4px solid var(--tfi-yellow);
+  border-radius: 0 .4rem .4rem 0;
+  background: var(--tfi-white);
+  font-size: .9rem;
+}
+.tfi-tally-banner[data-tone="bad"] { border-left-color: var(--tfi-red); }
+
+/* One switch for the board's window, instead of a window in every label. Links, so it works
+ * without script and the window is in the URL; mark the current one aria-current. */
+.tfi-window {
+  display: inline-flex;
+  border: 1px solid var(--tfi-light-grey);
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--tfi-white);
+}
+.tfi-window a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 .9rem;
+  color: var(--tfi-black);
+  text-decoration: none;
+  font-size: .85rem;
+}
+.tfi-window a + a { border-left: 1px solid var(--tfi-light-grey); }
+.tfi-window a[aria-current] { background: var(--tfi-black); color: var(--tfi-white); font-weight: bold; }
+
+/* Rows instead of wide tables. Line one: what it is, and its one figure or whose turn it is.
+ * Line two: the other facts, dot-separated. Wrap the row in <details>/<summary> and the rest
+ * unfolds on a tap, no script. Wider than a phone the facts move into a middle column.
+ *
+ *   <ul class="tfi-rows"><li><details><summary>
+ *     <span class="row-title">#1132 Capture verified project facts</span>
+ *     <span class="tfi-turn" data-turn="you">you · 2h</span>
+ *     <span class="row-facts"><span>approved</span><span>2 rounds</span></span>
+ *   </summary><div class="row-more">…</div></details></li></ul>
+ *
+ * A row with nothing to unfold is <li><div class="row">…</div></li>, or <a class="row">. */
+.tfi-rows {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  border-top: 1px solid var(--tfi-light-grey);
+}
+.tfi-rows > li { border-bottom: 1px solid var(--tfi-light-grey); margin: 0; }
+.tfi-rows > li::before { content: none; }
+.tfi-rows .row,
+.tfi-rows summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: .1rem .6rem;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: .5rem .2rem;
+  color: inherit;
+  text-decoration: none;
+  list-style: none;
+}
+.tfi-rows summary { cursor: pointer; }
+.tfi-rows summary::-webkit-details-marker { display: none; }
+.tfi-rows a.row:hover .row-title { text-decoration: underline; }
+.row-title {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.row-figure {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  justify-self: end;
+}
+.tfi-rows summary .row-figure::after,
+.tfi-rows summary .tfi-turn::after { content: " ▸"; }
+.tfi-rows details[open] summary .row-figure::after,
+.tfi-rows details[open] summary .tfi-turn::after { content: " ▾"; }
+.row-facts {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 .35rem;
+  font-size: .8rem;
+  color: var(--tfi-dark-grey);
+}
+/* The dot trails each fact, so a wrapped line never starts with one. */
+.row-facts > :not(:last-child)::after { content: "·"; margin-left: .35rem; }
+.row-more {
+  padding: 0 .2rem .6rem;
+  font-size: .85rem;
+}
+.row-more > :first-child { margin-top: 0; }
+.row-more > :last-child { margin-bottom: 0; }
+@media (min-width: 761px) {
+  .tfi-rows .row,
+  .tfi-rows summary { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) auto; }
+  .row-facts { grid-column: 2; grid-row: 1; }
+}
+
+/* Whose move it is. The person reading is "you", and red; someone else's is quieter. */
+.tfi-turn {
+  justify-self: end;
+  font-size: .75rem;
+  line-height: 1.5;
+  padding: 0 .5rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  white-space: nowrap;
+  color: var(--tfi-dark-grey);
+}
+.tfi-turn[data-turn="you"] { color: var(--tfi-red); font-weight: bold; }
+.tfi-turn[data-turn="author"] { color: var(--tfi-caution); }
+.tfi-turn[data-turn="review"] { color: var(--tfi-blue); }
+.tfi-turn[data-turn="landed"] { color: var(--tfi-good); }
 
 /* ── Error ─────────────────────────────────────────────────────── */
 

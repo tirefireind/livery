@@ -60,6 +60,12 @@ runtime — no third-party dependency or privacy leak, and CDN-cacheable.
   `.label` is small uppercase grey; `.value` is `1rem` bold. doorman, deliverator,
   rubberstamp, and marge all read this one definition — reuse it when adding a new
   dashboard rather than inventing card CSS.
+- **`.tfi-tally`** — the phone-first scoreboard: a ruled grid of figure tiles (two
+  across on a phone) with a delta coloured by whether the move was good, an optional
+  spark, one `.tfi-window` switch per board, a `.tfi-tally-banner` for what's holding
+  things up, and `.tfi-rows` two-line rows (with `.tfi-turn` pills) instead of wide
+  tables. See `design-system/components/core/Tally.prompt.md`. Firestorm's scoreboard
+  is the first user; prefer it over `.status-box` for anything read on a phone.
 
 ## Publishing to cairn
 
