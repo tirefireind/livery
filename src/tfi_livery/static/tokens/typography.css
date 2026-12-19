@@ -9,11 +9,11 @@
  * humanist-sans substitute — see VISUAL FOUNDATIONS in readme.md. Swap in
  * real Aaux Next webfonts to be exact.
  *
- * Webfonts are SELF-HOSTED from cairn (the TFI CAS/CDN), not Google Fonts:
- * no runtime third-party dependency, no privacy leak, CDN-cacheable. The
- * woff2 source files are vendored under assets/fonts/ and published to the
- * `tfi` namespace by `tools/publish.py` (see fonts.lock.json). Latin subset
- * only; add latin-ext / italic subsets there if a surface needs them.
+ * JetBrains Mono and Hanken Grotesk are open-source (SIL OFL), so they load
+ * from Fontsource on jsDelivr, pinned to its major version, rather than from
+ * a copy published to cairn. Only faces no public library carries are
+ * vendored under assets/fonts/ and published to cairn. Latin subset only;
+ * Fontsource has latin-ext if a surface needs it.
  */
 
 @font-face {
@@ -21,21 +21,21 @@
   font-style: normal;
   font-weight: 400 800;
   font-display: swap;
-  src: url('https://cairn.tirefireind.us/v1/ns/tfi/fonts/jetbrains-mono-latin.woff2') format('woff2');
+  src: url('https://cdn.jsdelivr.net/fontsource/fonts/jetbrains-mono:vf@5/latin-wght-normal.woff2') format('woff2');
 }
 @font-face {
   font-family: 'JetBrains Mono';
   font-style: italic;
   font-weight: 400 800;
   font-display: swap;
-  src: url('https://cairn.tirefireind.us/v1/ns/tfi/fonts/jetbrains-mono-italic-latin.woff2') format('woff2');
+  src: url('https://cdn.jsdelivr.net/fontsource/fonts/jetbrains-mono:vf@5/latin-wght-italic.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Hanken Grotesk';
   font-style: normal;
   font-weight: 400 800;
   font-display: swap;
-  src: url('https://cairn.tirefireind.us/v1/ns/tfi/fonts/hanken-grotesk-latin.woff2') format('woff2');
+  src: url('https://cdn.jsdelivr.net/fontsource/fonts/hanken-grotesk:vf@5/latin-wght-normal.woff2') format('woff2');
 }
 
 :root {

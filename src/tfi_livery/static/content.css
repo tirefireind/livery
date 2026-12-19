@@ -8,9 +8,10 @@
  * per-repo under public/css/ (tfi.css + colors + fonts + bubbles-border +
  * rouge; bubbles-shadow.css and notes.css were dead files and are dropped).
  *
- * Fonts are served from cairn (ns/tfi) instead of the old hard-coded
- * https://flowmetal.io/public/font/ references, so every site loads one
- * immutable, CORS-enabled copy. Published via tools/publish.py.
+ * The commercial fonts are served from cairn (ns/tfi) instead of the old
+ * hard-coded https://flowmetal.io/public/font/ references, so every site loads
+ * one immutable, CORS-enabled copy (published via tools/publish.py). Hanken
+ * Grotesk is open-source and loads from Fontsource on jsDelivr.
  *
  * Load a content site with a single <link> to this file's cairn URL; it pulls
  * its own fonts. Keep this file's palette in sync with tokens/colors.css — the
@@ -70,7 +71,7 @@
 }
 
 /* ── fonts (Aaux Next display, Hanken Grotesk body, Berkeley Mono code;
- *    all self-hosted on cairn) ─────────────────────────────────────────────── */
+ *    commercial faces on cairn, Hanken from Fontsource) ──────────────────── */
 @font-face {
     font-family: aaux next;
     src: url('https://cairn.tirefireind.us/v1/ns/tfi/fonts/aaux-next-regular.woff2') format('woff2');
@@ -94,7 +95,7 @@
     font-style: normal;
     font-weight: 400 800;
     font-display: swap;
-    src: url('https://cairn.tirefireind.us/v1/ns/tfi/fonts/hanken-grotesk-latin.woff2') format('woff2');
+    src: url('https://cdn.jsdelivr.net/fontsource/fonts/hanken-grotesk:vf@5/latin-wght-normal.woff2') format('woff2');
 }
 
 @font-face {

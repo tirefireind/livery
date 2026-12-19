@@ -39,9 +39,10 @@ Monospace is the body and UI face: **JetBrains Mono** (webfont) over a
 **Hanken Grotesk** (a substitute for the commercial Aaux Next), used only for
 occasional large headings; products themselves stay mono.
 
-Webfonts are **self-hosted on cairn as `woff2`**, not loaded from Google Fonts at
-runtime — no third-party dependency or privacy leak, and CDN-cacheable.
-`tokens/typography.css` declares `@font-face` against cairn URLs.
+JetBrains Mono and Hanken Grotesk are open-source (SIL OFL), so
+`tokens/typography.css` loads them from [Fontsource](https://fontsource.org) on
+jsDelivr, pinned to its major version. cairn hosts only what no public library
+carries: the commercial faces (`content.css`), our tokens and our images.
 
 ### Signature components (`tfi.css`)
 
