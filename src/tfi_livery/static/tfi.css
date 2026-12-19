@@ -178,7 +178,8 @@ a { color: var(--tfi-blue); text-decoration: none; }
 a:hover { color: var(--tfi-orange); text-decoration: underline; }
 
 ul { list-style: none; padding-left: 1rem; }
-ul li::before { content: "- "; color: var(--tfi-orange); font-weight: bold; }
+/* A bullet's own items only: not the numbered items of a list nested under a bullet, which keep their numbers. */
+ul > li::before { content: "- "; color: var(--tfi-orange); font-weight: bold; }
 
 code {
   background: var(--tfi-white);

@@ -262,13 +262,14 @@ td del {
 .badge-neutral { color: var(--tfi-dark-grey); }
 .badge-neutral::before { content: none; }
 
-/* Dashes, not dots — the marker the dashboards use. */
+/* Dashes, not dots — the marker the dashboards use. A bullet's own items only: a numbered list nested under a
+   bullet keeps its numbers, without a dash as well. */
 ul {
     list-style: none;
     padding-left: 1rem;
 }
 
-ul li::before {
+ul > li::before {
     content: "- ";
     color: var(--tfi-orange);
     font-weight: bold;
