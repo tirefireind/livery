@@ -199,6 +199,14 @@ pre {
   font-size: 0.85rem;
   color: var(--tfi-black);
 }
+/* Code in a block is the block's text, not a chip: an inline chip's border and padding would box each line of it. */
+pre code {
+  background: none;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+  font-size: inherit;
+}
 
 /* ── Menu button ───────────────────────────────────────────────── */
 /* Three red bars that spin into a cross (tentacles' TireFire nav, as a kit part). A real
